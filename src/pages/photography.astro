@@ -1,11 +1,19 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getPostThumbnail } from "../utils/postThumbnail";
 
 const allPosts = await getCollection("posts");
-const photoPosts = allPosts
-  .filter((post) => post.data.category === "photography")
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const photoPosts = await Promise.all(
+  allPosts
+    .filter((post) => post.data.category === "photography")
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+    .map(async (post) => ({
+      post,
+      thumbnail: await getPostThumbnail(post),
+    })),
+);
 ---
 
 <BaseLayout title="攝影 | Mango Lands">
@@ -16,8 +24,13 @@ const photoPosts = allPosts
 
 	{photoPosts.length > 0 ? (
 		<div class="photo-grid">
-			{photoPosts.map((post) => (
+			{photoPosts.map(({ post, thumbnail }) => (
 				<a href={`/posts/${post.slug}`} class="photo-card">
+					{thumbnail && (
+						<div class="photo-thumb">
+							<Image src={thumbnail} alt={post.data.title} width={600} />
+						</div>
+					)}
 					<div class="photo-info">
 						<span class="photo-title">{post.data.title}</span>
 						<span class="photo-date">{post.data.date.toISOString().slice(0, 10)}</span>
@@ -75,7 +88,7 @@ const photoPosts = allPosts
 
 	.photo-card {
 		background: var(--bg-surface);
-		border: 1px solid var(--border);
+		border: 1.5px solid var(--border);
 		border-radius: 12px;
 		box-shadow: var(--card-shadow);
 		overflow: hidden;
@@ -89,8 +102,28 @@ const photoPosts = allPosts
 		background-color: var(--bg-surface-hover);
 		border-color: var(--accent);
 		box-shadow:
+			0 0 0 1.5px var(--accent),
 			0 12px 28px -4px var(--accent-glow),
 			var(--card-shadow-hover);
+	}
+
+	.photo-thumb {
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		overflow: hidden;
+		background: var(--bg-subtle);
+	}
+
+	.photo-thumb img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+		transition: transform 0.3s ease;
+	}
+
+	.photo-card:hover .photo-thumb img {
+		transform: scale(1.04);
 	}
 
 	.photo-info {
