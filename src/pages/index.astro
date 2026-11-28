@@ -33,48 +33,55 @@ const photoPosts = await Promise.all(
 		<p class="hero-tagline">
 			歡迎來到芒果大天地！
 		</p>
+		<div class="hero-links">
+			<a href="/about" class="hero-link">關於我</a>
+			<span class="hero-sep" aria-hidden="true">/</span>
+			<a href="/rss.xml" class="hero-link">RSS 訂閱 (XML)</a>
+		</div>
 	</section>
 
 	<div class="topics-container">
 		<!-- 1. 程式設計 (Programming) -->
 		<section class="topic-section">
 			<div class="section-header">
-				<div class="section-title-group">
-					<span class="section-icon">💻</span>
-					<h2>程式設計</h2>
-				</div>
-				<a href="/programming" class="view-all-link">
+				<h2>程式設計</h2>
+				<a href="/programming" class="view-all-link" aria-label="查看全部程式設計文章">
 					<span>查看全部</span>
-					<span>&rarr;</span>
+					<span aria-hidden="true">&rarr;</span>
 				</a>
 			</div>
 
 			{programmingPosts.length > 0 ? (
 				<ul class="post-list">
-					{programmingPosts.map((post) => (
-						<li>
-							<a href={`/posts/${post.slug}`}>
-								<span class="title">{post.data.title}</span>
+					{programmingPosts.map((post) => {
+						const dateStr = post.data.date.toISOString().slice(0, 10);
+						return (
+							<li class="post-card">
+								<h3 class="title">
+									<a href={`/posts/${post.slug}`} class="post-card-link">
+										{post.data.title}
+									</a>
+								</h3>
 								{post.data.description && (
-									<span class="description">{post.data.description}</span>
+									<p class="description">{post.data.description}</p>
 								)}
 								<div class="post-footer-meta">
-									<span class="meta">{post.data.date.toISOString().slice(0, 10)}</span>
+									<time datetime={dateStr} class="meta">{dateStr}</time>
 									{post.data.tags && post.data.tags.length > 0 && (
 										<div class="post-tags">
 											{post.data.tags.map((tag) => (
-												<span class="tag-badge">#{tag}</span>
+												<a href={`/tags/${tag}`} class="tag-badge">#{tag}</a>
 											))}
 										</div>
 									)}
 								</div>
-							</a>
-						</li>
-					))}
+							</li>
+						);
+					})}
 				</ul>
 			) : (
 				<div class="empty-state-mini">
-					<p>目前尚無程式設計文章，敬請期待！</p>
+					<p>目前尚無程式設計文章，敬請期待。</p>
 				</div>
 			)}
 		</section>
@@ -82,35 +89,44 @@ const photoPosts = await Promise.all(
 		<!-- 2. 攝影 (Photography) -->
 		<section class="topic-section">
 			<div class="section-header">
-				<div class="section-title-group">
-					<span class="section-icon">📷</span>
-					<h2>攝影紀錄</h2>
-				</div>
-				<a href="/photography" class="view-all-link">
+				<h2>攝影紀錄</h2>
+				<a href="/photography" class="view-all-link" aria-label="查看全部攝影紀錄文章">
 					<span>查看全部</span>
-					<span>&rarr;</span>
+					<span aria-hidden="true">&rarr;</span>
 				</a>
 			</div>
 
 			{photoPosts.length > 0 ? (
-				<div class="photo-grid-mini">
-					{photoPosts.map(({ post, thumbnail }) => (
-						<a href={`/posts/${post.slug}`} class="photo-card">
-							{thumbnail && (
-								<div class="photo-thumb">
-									<Image src={thumbnail} alt={post.data.title} width={600} />
-								</div>
-							)}
-							<div class="photo-info">
-								<span class="photo-title">{post.data.title}</span>
-								<span class="photo-date">{post.data.date.toISOString().slice(0, 10)}</span>
-							</div>
-						</a>
-					))}
-				</div>
+				<ul class="photo-grid-mini">
+					{photoPosts.map(({ post, thumbnail }) => {
+						const dateStr = post.data.date.toISOString().slice(0, 10);
+						return (
+							<li>
+								<a href={`/posts/${post.slug}`} class="photo-card">
+									{thumbnail ? (
+										<div class="photo-thumb">
+											<Image
+												src={thumbnail}
+												alt=""
+												widths={[480, 720, 960]}
+												sizes="(max-width: 640px) 100vw, 50vw"
+											/>
+										</div>
+									) : (
+										<div class="photo-thumb photo-thumb-empty" aria-hidden="true" />
+									)}
+									<div class="photo-info">
+										<h3 class="photo-title">{post.data.title}</h3>
+										<time datetime={dateStr} class="photo-date">{dateStr}</time>
+									</div>
+								</a>
+							</li>
+						);
+					})}
+				</ul>
 			) : (
 				<div class="photo-placeholder-mini">
-					<p>📷 攝影專區籌備中，歡迎前往專區查看即將推出的相片主題！</p>
+					<p>攝影專區籌備中，即將分享更多日常光影紀錄。</p>
 				</div>
 			)}
 		</section>
@@ -126,7 +142,8 @@ const photoPosts = await Promise.all(
 
 	.hero-section h1 {
 		font-size: 2.25rem;
-		margin: 0 0 0.5rem 0;
+		line-height: 1.25;
+		margin: 0 0 0.75rem 0;
 		color: var(--fg-strong);
 	}
 
@@ -134,8 +151,36 @@ const photoPosts = await Promise.all(
 		color: var(--muted);
 		font-size: 1.05rem;
 		margin: 0;
-		max-width: 680px;
+		max-width: 60ch;
 		line-height: 1.8;
+	}
+
+	.hero-links {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+		margin-top: 1.15rem;
+		font-size: 0.92rem;
+	}
+
+	.hero-link {
+		color: var(--accent);
+		font-weight: 500;
+		padding: 0.35rem 0;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+		text-decoration-color: var(--border-hover);
+		transition:
+			color 0.2s ease,
+			text-decoration-color 0.2s ease;
+	}
+
+	.hero-link:hover {
+		text-decoration-color: var(--accent);
+	}
+
+	.hero-sep {
+		color: var(--border-hover);
 	}
 
 	.topics-container {
@@ -151,25 +196,16 @@ const photoPosts = await Promise.all(
 
 	.section-header {
 		display: flex;
-		align-items: center;
+		align-items: baseline;
 		justify-content: space-between;
 		margin-bottom: 1.5rem;
 		padding-bottom: 0.75rem;
-		border-bottom: 1.5px solid var(--border);
-	}
-
-	.section-title-group {
-		display: flex;
-		align-items: center;
-		gap: 0.6rem;
-	}
-
-	.section-icon {
-		font-size: 1.3rem;
+		border-bottom: 1px solid var(--border);
 	}
 
 	.section-header h2 {
-		font-size: 1.35rem;
+		font-size: 1.4rem;
+		line-height: 1.3;
 		margin: 0;
 		color: var(--fg-strong);
 	}
@@ -178,45 +214,64 @@ const photoPosts = await Promise.all(
 		display: inline-flex;
 		align-items: center;
 		gap: 0.35rem;
+		padding: 0.35rem 0;
 		font-size: 0.9rem;
-		font-weight: 600;
+		font-weight: 500;
 		color: var(--accent);
 		transition: transform 0.2s ease;
 	}
 
 	.view-all-link:hover {
-		transform: translateX(4px);
+		transform: translateX(3px);
+	}
+
+	.post-card {
+		padding: 1.35rem 1.5rem;
+	}
+
+	.post-card-link {
+		display: inline;
+		padding: 0;
+		color: inherit;
+	}
+
+	.post-card-link::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: 12px;
 	}
 
 	.post-footer-meta {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
+		justify-content: flex-start;
+		gap: 0.5rem 1.15rem;
 		flex-wrap: wrap;
 		margin-top: 0.5rem;
 	}
 
 	.post-tags {
 		display: flex;
-		gap: 0.5rem;
+		gap: 0.65rem;
 		flex-wrap: wrap;
 	}
 
 	.tag-badge {
-		font-size: 0.8rem;
+		position: relative;
+		z-index: 1;
+		display: inline;
+		padding: 0.2rem 0;
+		font-size: 0.82rem;
+		font-family: "JetBrains Mono", monospace;
 		color: var(--muted);
-		background: var(--bg-subtle);
-		border: 1px solid var(--border);
-		padding: 0.2rem 0.55rem;
-		border-radius: 6px;
-		font-weight: 500;
-		transition: all 0.2s ease;
+		transition: color 0.2s ease;
 	}
 
-	.post-list li:hover .tag-badge {
-		color: var(--fg);
-		border-color: var(--border-hover);
+	.tag-badge:hover {
+		color: var(--accent);
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 
 	/* Mini Empty State */
@@ -236,33 +291,30 @@ const photoPosts = await Promise.all(
 
 	/* Mini Photo Grid */
 	.photo-grid-mini {
+		list-style: none;
+		padding: 0;
+		margin: 0;
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
 		gap: 1.25rem;
 	}
 
 	.photo-card {
 		background: var(--bg-surface);
-		border: 1.5px solid var(--border);
+		border: 1px solid var(--border);
 		border-radius: 12px;
-		box-shadow: var(--card-shadow);
 		overflow: hidden;
 		transition:
-			transform 0.2s,
-			box-shadow 0.2s,
-			border-color 0.2s;
+			background-color 0.2s ease,
+			border-color 0.2s ease;
 		display: flex;
 		flex-direction: column;
 	}
 
-	.photo-card:hover {
-		transform: translateY(-4px);
+	.photo-card:hover,
+	.photo-card:focus-visible {
 		background-color: var(--bg-surface-hover);
-		border-color: var(--accent);
-		box-shadow:
-			0 0 0 1.5px var(--accent),
-			0 12px 28px -4px var(--accent-glow),
-			var(--card-shadow-hover);
+		border-color: var(--border-hover);
 	}
 
 	.photo-thumb {
@@ -277,31 +329,34 @@ const photoPosts = await Promise.all(
 		height: 100%;
 		object-fit: cover;
 		display: block;
-		transition: transform 0.3s ease;
+		transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 	}
 
 	.photo-card:hover .photo-thumb img {
-		transform: scale(1.04);
+		transform: scale(1.02);
 	}
 
 	.photo-info {
-		padding: 1.25rem;
+		padding: 1.15rem 1.25rem;
 	}
 
 	.photo-title {
 		display: block;
+		margin: 0 0 0.4rem 0;
 		font-size: 1.15rem;
-		font-weight: 600;
+		font-weight: 700;
+		line-height: 1.4;
 		color: var(--fg-strong);
-		margin-bottom: 0.5rem;
 		transition: color 0.2s ease;
 	}
 
-	.photo-card:hover .photo-title {
+	.photo-card:hover .photo-title,
+	.photo-card:focus-visible .photo-title {
 		color: var(--accent);
 	}
 
 	.photo-date {
+		display: block;
 		font-size: 0.85rem;
 		color: var(--muted);
 		font-family: "JetBrains Mono", monospace;
@@ -322,11 +377,5 @@ const photoPosts = await Promise.all(
 
 	.photo-placeholder-mini p {
 		margin: 0;
-	}
-
-	.placeholder-link {
-		font-size: 0.9rem;
-		font-weight: 600;
-		color: var(--accent);
 	}
 </style>

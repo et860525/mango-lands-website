@@ -23,21 +23,33 @@ const photoPosts = await Promise.all(
 	</div>
 
 	{photoPosts.length > 0 ? (
-		<div class="photo-grid">
-			{photoPosts.map(({ post, thumbnail }) => (
-				<a href={`/posts/${post.slug}`} class="photo-card">
-					{thumbnail && (
-						<div class="photo-thumb">
-							<Image src={thumbnail} alt={post.data.title} width={600} />
-						</div>
-					)}
-					<div class="photo-info">
-						<span class="photo-title">{post.data.title}</span>
-						<span class="photo-date">{post.data.date.toISOString().slice(0, 10)}</span>
-					</div>
-				</a>
-			))}
-		</div>
+		<ul class="photo-grid">
+			{photoPosts.map(({ post, thumbnail }) => {
+				const dateStr = post.data.date.toISOString().slice(0, 10);
+				return (
+					<li>
+						<a href={`/posts/${post.slug}`} class="photo-card">
+							{thumbnail ? (
+								<div class="photo-thumb">
+									<Image
+										src={thumbnail}
+										alt=""
+										widths={[480, 720, 960]}
+										sizes="(max-width: 640px) 100vw, 50vw"
+									/>
+								</div>
+							) : (
+								<div class="photo-thumb photo-thumb-empty" aria-hidden="true" />
+							)}
+							<div class="photo-info">
+								<h2 class="photo-title">{post.data.title}</h2>
+								<time datetime={dateStr} class="photo-date">{dateStr}</time>
+							</div>
+						</a>
+					</li>
+				);
+			})}
+		</ul>
 	) : (
 		<div class="photo-showcase-placeholder">
 			<div class="camera-icon-wrapper">
@@ -81,30 +93,30 @@ const photoPosts = await Promise.all(
 	}
 
 	.photo-grid {
+		list-style: none;
+		padding: 0;
+		margin: 0;
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
 		gap: 1.5rem;
 	}
 
 	.photo-card {
 		background: var(--bg-surface);
-		border: 1.5px solid var(--border);
+		border: 1px solid var(--border);
 		border-radius: 12px;
-		box-shadow: var(--card-shadow);
 		overflow: hidden;
-		transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+		transition:
+			background-color 0.2s ease,
+			border-color 0.2s ease;
 		display: flex;
 		flex-direction: column;
 	}
 
-	.photo-card:hover {
-		transform: translateY(-4px);
+	.photo-card:hover,
+	.photo-card:focus-visible {
 		background-color: var(--bg-surface-hover);
-		border-color: var(--accent);
-		box-shadow:
-			0 0 0 1.5px var(--accent),
-			0 12px 28px -4px var(--accent-glow),
-			var(--card-shadow-hover);
+		border-color: var(--border-hover);
 	}
 
 	.photo-thumb {
@@ -119,31 +131,34 @@ const photoPosts = await Promise.all(
 		height: 100%;
 		object-fit: cover;
 		display: block;
-		transition: transform 0.3s ease;
+		transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 	}
 
 	.photo-card:hover .photo-thumb img {
-		transform: scale(1.04);
+		transform: scale(1.02);
 	}
 
 	.photo-info {
-		padding: 1.25rem;
+		padding: 1.15rem 1.25rem;
 	}
 
 	.photo-title {
 		display: block;
-		font-size: 1.2rem;
-		font-weight: 600;
+		margin: 0 0 0.4rem 0;
+		font-size: 1.15rem;
+		font-weight: 700;
+		line-height: 1.4;
 		color: var(--fg-strong);
-		margin-bottom: 0.5rem;
 		transition: color 0.2s ease;
 	}
 
-	.photo-card:hover .photo-title {
+	.photo-card:hover .photo-title,
+	.photo-card:focus-visible .photo-title {
 		color: var(--accent);
 	}
 
 	.photo-date {
+		display: block;
 		font-size: 0.85rem;
 		color: var(--muted);
 		font-family: "JetBrains Mono", monospace;

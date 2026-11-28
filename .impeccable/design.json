@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T17:46:30+08:00",
+  "title": "Design System: Mango Lands",
+  "extensions": {
+    "colorMeta": {
+      "mango-amber-dark": {
+        "role": "primary",
+        "displayName": "Mango Amber (Dark)",
+        "canonical": "#f59e0b",
+        "tonalRamp": [
+          "#451a03",
+          "#78350f",
+          "#92400e",
+          "#b45309",
+          "#d97706",
+          "#f59e0b",
+          "#fbbf24",
+          "#fef3c7"
+        ]
+      },
+      "mango-amber-light": {
+        "role": "primary",
+        "displayName": "Mango Amber (Light)",
+        "canonical": "#a14807",
+        "tonalRamp": [
+          "#451a03",
+          "#78350f",
+          "#92400e",
+          "#a14807",
+          "#d97706",
+          "#f59e0b",
+          "#fde68a",
+          "#fffbeb"
+        ]
+      },
+      "warm-charcoal": {
+        "role": "neutral",
+        "displayName": "Warm Charcoal",
+        "canonical": "#161615",
+        "tonalRamp": [
+          "#111110",
+          "#161615",
+          "#1e1e1c",
+          "#232220",
+          "#2a2926",
+          "#57534e",
+          "#a3a098",
+          "#faf8f5"
+        ]
+      },
+      "warm-paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#faf9f6",
+        "tonalRamp": [
+          "#141311",
+          "#2c2a27",
+          "#57534e",
+          "#78716c",
+          "#a8a29e",
+          "#e7e5e0",
+          "#f2f0eb",
+          "#faf9f6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Homepage and top-level page h1 titles."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2 headings (程式設計, 攝影紀錄)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Post and photography card titles (h3 / h2)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Traditional Chinese reading copy and article prose."
+      },
+      "label": {
+        "displayName": "Label / Mono",
+        "purpose": "Dates, #tags, code labels, and metadata."
+      }
+    },
+    "shadows": [
+      {
+        "name": "mobile-drawer",
+        "value": "0 12px 24px rgba(0, 0, 0, 0.15)",
+        "purpose": "Subtle separation under the expanded mobile navigation drawer only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-fade",
+        "value": "0.2s ease",
+        "purpose": "Calm color and border transitions on links, buttons, and cards."
+      },
+      {
+        "name": "photo-scale",
+        "value": "0.35s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Subtle 1.02x thumbnail hover zoom inside clipped 16:10 frame."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "mobile-nav", "value": "768px" },
+      { "name": "toc-post", "value": "1280px" },
+      { "name": "toc-about", "value": "1600px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Topic Nav Pill (Active)",
+      "kind": "nav",
+      "refersTo": "nav-topic-pill-active-dark",
+      "description": "Active category pill inside the centered header capsule.",
+      "html": "<a href=\"#\" class=\"ds-topic-pill ds-topic-pill-active\" aria-current=\"page\">程式設計</a>",
+      "css": ".ds-topic-pill { display: inline-flex; align-items: center; padding: 0.35rem 0.85rem; font-size: 0.9rem; font-weight: 500; border-radius: 9999px; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease; } .ds-topic-pill-active { background: var(--accent, #f59e0b); color: var(--accent-fg, #161615); font-weight: 700; } .ds-topic-pill-active:hover { filter: brightness(1.05); } .ds-topic-pill:focus-visible { outline: 2px solid var(--accent, #f59e0b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Theme Toggle Button",
+      "kind": "button",
+      "refersTo": "theme-toggle-dark",
+      "description": "Single circular light/dark theme toggle shared across desktop and mobile.",
+      "html": "<button type=\"button\" class=\"ds-theme-toggle\" aria-label=\"切換為淺色主題\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" stroke=\"currentColor\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z\"></path></svg></button>",
+      "css": ".ds-theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--bg-subtle, #1e1e1c); border: 1px solid var(--border, rgba(250,248,245,0.1)); color: var(--fg, #e7e5e0); cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease; } .ds-theme-toggle:hover { background: var(--bg-surface, #232220); border-color: var(--border-hover, rgba(250,248,245,0.24)); color: var(--accent, #f59e0b); } .ds-theme-toggle:focus-visible { outline: 2px solid var(--accent, #f59e0b); outline-offset: 3px; }"
+    },
+    {
+      "name": "Post Card (Stretched Link)",
+      "kind": "card",
+      "refersTo": "post-card-dark",
+      "description": "Programming article card with stretched main link and independent clickable monospace tags.",
+      "html": "<div class=\"ds-post-card\"><h3 class=\"ds-post-title\"><a href=\"#\" class=\"ds-post-link\">架設網站 Ⅰ - 使用 Astro 框架</a></h3><div class=\"ds-post-meta\"><time class=\"ds-post-date\">2026-01-11</time><a href=\"#\" class=\"ds-tag\">#astro</a><a href=\"#\" class=\"ds-tag\">#website</a></div></div>",
+      "css": ".ds-post-card { position: relative; padding: 1.35rem 1.5rem; background: var(--bg-surface, #232220); border: 1px solid var(--border, rgba(250,248,245,0.1)); border-radius: 12px; transition: background-color 0.2s ease, border-color 0.2s ease; } .ds-post-card:hover, .ds-post-card:focus-within { background: var(--bg-surface-hover, #2a2926); border-color: var(--border-hover, rgba(250,248,245,0.24)); } .ds-post-title { margin: 0 0 0.5rem 0; font-size: 1.2rem; font-weight: 700; line-height: 1.4; color: var(--fg-strong, #faf8f5); } .ds-post-link { color: inherit; text-decoration: none; } .ds-post-link::after { content: \"\"; position: absolute; inset: 0; border-radius: 12px; } .ds-post-card:hover .ds-post-title { color: var(--accent, #f59e0b); } .ds-post-meta { display: flex; align-items: center; gap: 0.75rem; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--muted, #a3a098); } .ds-tag { position: relative; z-index: 1; color: var(--muted, #a3a098); text-decoration: none; } .ds-tag:hover { color: var(--accent, #f59e0b); text-decoration: underline; text-underline-offset: 3px; }"
+    },
+    {
+      "name": "Photo Card",
+      "kind": "card",
+      "refersTo": "photo-card-dark",
+      "description": "Photography post card with borderless 16:10 thumbnail and quiet metadata footer.",
+      "html": "<a href=\"#\" class=\"ds-photo-card\"><div class=\"ds-photo-thumb\"></div><div class=\"ds-photo-info\"><h3 class=\"ds-photo-title\">告別明儀書局</h3><time class=\"ds-photo-date\">2026-10-30</time></div></a>",
+      "css": ".ds-photo-card { display: flex; flex-direction: column; overflow: hidden; text-decoration: none; background: var(--bg-surface, #232220); border: 1px solid var(--border, rgba(250,248,245,0.1)); border-radius: 12px; transition: background-color 0.2s ease, border-color 0.2s ease; } .ds-photo-card:hover, .ds-photo-card:focus-visible { background: var(--bg-surface-hover, #2a2926); border-color: var(--border-hover, rgba(250,248,245,0.24)); } .ds-photo-thumb { width: 100%; aspect-ratio: 16 / 10; background: var(--bg-subtle, #1e1e1c); } .ds-photo-info { padding: 1.15rem 1.25rem; } .ds-photo-title { margin: 0 0 0.4rem 0; font-size: 1.15rem; font-weight: 700; line-height: 1.4; color: var(--fg-strong, #faf8f5); transition: color 0.2s ease; } .ds-photo-card:hover .ds-photo-title { color: var(--accent, #f59e0b); } .ds-photo-date { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--muted, #a3a098); }"
+    },
+    {
+      "name": "Inline Tag Link",
+      "kind": "chip",
+      "refersTo": "post-card-dark",
+      "description": "Borderless monospace tag link used inside article cards.",
+      "html": "<a href=\"#\" class=\"ds-inline-tag\">#astro</a>",
+      "css": ".ds-inline-tag { display: inline-block; padding: 0.2rem 0; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--muted, #a3a098); text-decoration: none; transition: color 0.2s ease; } .ds-inline-tag:hover { color: var(--accent, #f59e0b); text-decoration: underline; text-underline-offset: 3px; } .ds-inline-tag:focus-visible { outline: 2px solid var(--accent, #f59e0b); outline-offset: 3px; border-radius: 4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Study (靜謐書房)",
+    "overview": "Mango Lands 是一個安靜、獨立且無演算法干擾的個人出版空間，同時承載程式設計筆記與日常攝影紀錄。整體視覺如同一張微暖燈光下的個人書桌與相簿：深色模式採暖炭底色降低夜間閱讀眩光，淺色模式採暖紙底色維持溫潤紙感，讓文字排版與攝影作品自然成為主角，介面永遠退居其後。\n\n系統拒絕社群媒體式的視覺噪音——不放發光光暈、不做浮動彈跳、不用系統 emoji 充當圖示。所有互動僅透過邊框對比與克制的色調微調回饋，並以全本地自建字型與雙主題 WCAG AA ≥4.5:1 對比度作為不可妥協的工藝底線。",
+    "keyCharacteristics": [
+      "暖炭（Warm Charcoal）與暖紙（Warm Paper）雙主題中性底色，搭配單一芒果琥珀（Mango Amber）強調色。",
+      "平面無陰影（Flat by Default），以 1px 細邊框與微幅明度層級區分區塊，零發光光暈。",
+      "本地自建繁中思源黑體搭配 JetBrains Mono，專為長文閱讀與程式碼／日期對齊調校。",
+      "克制內斂的元件手感：文字連結、標籤與卡片聚焦於閱讀效率與明確鍵盤焦點。"
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "全站僅使用單一芒果琥珀色系作為強調，不引入第二強調色；強調色只用在互動狀態、當前頁指示與焦點框，不鋪滿大面積背景。",
+        "section": "colors"
+      },
+      {
+        "name": "The Semantic Variable Rule",
+        "body": "禁止在任何頁面或元件寫死深淺色色碼，所有色彩一律透過 src/styles/global.css 的 CSS 語意變數取用。",
+        "section": "colors"
+      },
+      {
+        "name": "The Loaded-Weights-Only Rule",
+        "body": "僅使用已載入字重 400、500、700；禁止宣告 font-weight: 600 或載入未使用的 300，避免瀏覽器合成假粗體或浪費字型流量。",
+        "section": "typography"
+      },
+      {
+        "name": "The Zero-Glow Rule",
+        "body": "禁止使用零位移彩色外光暈（如 box-shadow: 0 0 0 ... var(--accent) 或大範圍 --accent-glow 卡片陰影）與卡片 hover 上浮位移，讓視線專注於文字與照片。",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do 所有色彩一律使用 src/styles/global.css 的語意變數，並確保深淺模式文字對比 ≥4.5:1。",
+      "Do 圖片與連結使用 Astro <Image> 響應式 widths/sizes 與語意標籤（<time datetime>、aria-current=\"page\"、.skip-link）。",
+      "Do 讓所有互動狀態在 @media (prefers-reduced-motion: reduce) 下安全降級為無動畫。",
+      "Do 卡片內含次級連結（如 #tag）時採 stretched-link 模式，禁止巢狀 <a> 或不可點擊的假按鈕樣式。"
+    ],
+    "donts": [
+      "Don't 在導覽列、區塊標題或按鈕使用系統 emoji 充當圖示系統。",
+      "Don't 為卡片加上發光光暈（--accent-glow 外框陰影）或 hover 浮動位移（translateY）。",
+      "Don't 在樣式中寫死固定 hex 色碼或宣告未載入的 font-weight: 600。",
+      "Don't 在行動版與桌機版重複渲染相同控制項（如兩顆主題切換鈕），或讓行動端主要按鈕小於 44×44px。"
+    ]
+  }
+}
