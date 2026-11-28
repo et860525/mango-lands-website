@@ -673,14 +673,11 @@ article {
   width: 24px;
   height: 24px;
   fill: var(--muted);
-  transition:
-    fill 0.2s,
-    transform 0.2s;
+  transition: fill 0.2s ease;
 }
 
 .social-links a:hover svg {
   fill: var(--accent);
-  transform: translateY(-2px);
 }
 
 /* ==========================================================================
@@ -789,7 +786,6 @@ article {
   background-color: var(--bg-subtle);
   color: var(--accent);
   border-color: var(--accent);
-  transform: translateY(-2px);
 }
 
 .page-num.active {
@@ -813,8 +809,7 @@ article {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transform: none !important;
   }
 }

@@ -9,10 +9,7 @@ import "@fontsource/noto-sans-tc/700.css";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
 
-const {
-  title,
-  description = "記錄程式設計筆記與日常。",
-} = Astro.props;
+const { title, description = "記錄程式設計筆記與日常。" } = Astro.props;
 
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 

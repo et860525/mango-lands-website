@@ -12,14 +12,15 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content, headings } = await post.render();
+const dateStr = post.data.date.toISOString().slice(0, 10);
 ---
 
-<BaseLayout title={`${post.data.title} | Mango Lands`}>
+<BaseLayout title={`${post.data.title} | Mango Lands`} description={post.data.description || post.data.title}>
   <article>
     <h1 class="post-title">{post.data.title}</h1>
 
     <div class="post-meta">
-        📅 {post.data.date.toISOString().slice(0, 10)}
+        <time datetime={dateStr}>{dateStr}</time>
     </div>
 
     {post.data.tags && post.data.tags.length > 0 && (
@@ -58,7 +59,6 @@ const { Content, headings } = await post.render();
         padding: 2rem;
         border-radius: 12px;
         border: 1px solid var(--border);
-        box-shadow: var(--card-shadow);
     }
 
     .post-meta {
@@ -81,18 +81,20 @@ const { Content, headings } = await post.render();
         align-items: center;
     }
 
-    .tag-icon {
-        font-size: 1.2rem;
-    }
-
     .tag-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
         font-size: 0.9rem;
         color: var(--muted);
         background-color: var(--bg-subtle);
         border: 1px solid var(--border);
         padding: 0.25rem 0.75rem;
         border-radius: 999px;
-        transition: all 0.2s;
+        transition:
+            color 0.2s ease,
+            border-color 0.2s ease,
+            background-color 0.2s ease;
     }
 
     .tag-link:hover {
@@ -141,7 +143,9 @@ const { Content, headings } = await post.render();
             font-size: 0.85rem;
             color: var(--muted);
             text-decoration: none;
-            transition: all 0.2s;
+            transition:
+                color 0.2s ease,
+                border-color 0.2s ease;
             border-left: 2px solid transparent;
             margin-left: -2px;
         }
@@ -163,18 +167,33 @@ const { Content, headings } = await post.render();
 </style>
 
 <script>
+    const copyStatus = document.createElement("span");
+    copyStatus.setAttribute("aria-live", "polite");
+    copyStatus.style.position = "absolute";
+    copyStatus.style.width = "1px";
+    copyStatus.style.height = "1px";
+    copyStatus.style.overflow = "hidden";
+    copyStatus.style.clipPath = "inset(50%)";
+    document.body.appendChild(copyStatus);
+
     const preBlocks = document.querySelectorAll<HTMLElement>(".content pre");
     preBlocks.forEach((pre) => {
         const button = document.createElement("button");
+        button.type = "button";
         button.className = "copy-btn";
         button.textContent = "Copy";
+        button.setAttribute("aria-label", "複製程式碼");
 
         button.addEventListener("click", () => {
             const code = pre.querySelector<HTMLElement>("code");
             const text = code ? code.innerText : pre.innerText;
             navigator.clipboard.writeText(text).then(() => {
                 button.textContent = "Copied!";
-                setTimeout(() => button.textContent = "Copy", 2000);
+                copyStatus.textContent = "已複製程式碼";
+                setTimeout(() => {
+                    button.textContent = "Copy";
+                    copyStatus.textContent = "";
+                }, 2000);
             });
         });
 

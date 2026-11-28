@@ -1,9 +1,10 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
 import avatar from "../assets/avatar.png";
+import BaseLayout from "../layouts/BaseLayout.astro";
 
 const headings = [
-  { depth: 1, slug: "about-website", text: "關於網站" },
+  { depth: 2, slug: "about-website", text: "關於網站" },
   { depth: 2, slug: "skills", text: "程式語言" },
   { depth: 2, slug: "gear", text: "電腦配置" },
   { depth: 2, slug: "camera", text: "相機配置" },
@@ -78,24 +79,24 @@ const cameras = [
 <BaseLayout title="關於我 | Mango Lands">
 	<div class="about-card">
 		<div class="about-profile">
-			<img src={avatar.src} alt="Mango Profile" class="avatar" />
+			<Image src={avatar} alt="Mango Profile" width={300} height={300} class="avatar" />
 			<h1>宇釩 / Mango🥭</h1>
 			<div class="social-links">
 				<!-- GitHub Icon -->
-				<a href="https://github.com/et860525" target="_blank" aria-label="GitHub">
-					<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+				<a href="https://github.com/et860525" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+					<svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
 				</a>
 				<!-- Instagram Icon -->
-				<a href="https://www.instagram.com/mango70225/" target="_blank" aria-label="Instagram">
-					<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+				<a href="https://www.instagram.com/mango70225/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+					<svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
 				</a>
 				<!-- Email Icon -->
 				<a href="mailto:et860525@mangolands.com" aria-label="Email">
-					<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+					<svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
 				</a>
 				<!-- RSS Icon -->
 				<a href="/rss.xml" aria-label="RSS">
-					<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="6.18" cy="17.82" r="2.18"/><path d="M4 4.44v2.83c7.03 0 12.73 5.7 12.73 12.73h2.83c0-8.59-6.97-15.56-15.56-15.56zm0 5.66v2.83c3.9 0 7.07 3.17 7.07 7.07h2.83c0-5.47-4.43-9.9-9.9-9.9z"/></svg>
+					<svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="6.18" cy="17.82" r="2.18"/><path d="M4 4.44v2.83c7.03 0 12.73 5.7 12.73 12.73h2.83c0-8.59-6.97-15.56-15.56-15.56zm0 5.66v2.83c3.9 0 7.07 3.17 7.07 7.07h2.83c0-5.47-4.43-9.9-9.9-9.9z"/></svg>
 				</a>
 			</div>
 		</div>
@@ -113,13 +114,13 @@ const cameras = [
 			<!-- Tab 切換元件 -->
 			<div class="tabs-container">
 				<div class="tabs-nav" role="tablist" aria-label="配置與技能">
-					<button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="skills" id="tab-btn-skills" data-tab="skills">
+					<button type="button" class="tab-btn active" role="tab" aria-selected="true" tabindex="0" aria-controls="skills" id="tab-btn-skills" data-tab="skills">
 						程式語言
 					</button>
-					<button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="gear" id="tab-btn-gear" data-tab="gear">
+					<button type="button" class="tab-btn" role="tab" aria-selected="false" tabindex="-1" aria-controls="gear" id="tab-btn-gear" data-tab="gear">
 						電腦配置
 					</button>
-					<button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="camera" id="tab-btn-camera" data-tab="camera">
+					<button type="button" class="tab-btn" role="tab" aria-selected="false" tabindex="-1" aria-controls="camera" id="tab-btn-camera" data-tab="camera">
 						相機配置
 					</button>
 				</div>
@@ -198,7 +199,6 @@ const cameras = [
 			padding: 2rem;
 			border-radius: 12px;
 			border: 1px solid var(--border);
-			box-shadow: var(--card-shadow);
 		}
 
 		.separator {
@@ -235,7 +235,8 @@ const cameras = [
 		}
 
 		.tab-btn {
-			padding: 0.5rem 1.25rem;
+			padding: 0.6rem 1.25rem;
+			min-height: 44px;
 			font-size: 0.95rem;
 			font-weight: 500;
 			font-family: inherit;
@@ -244,7 +245,10 @@ const cameras = [
 			border: 1px solid transparent;
 			border-radius: 8px;
 			cursor: pointer;
-			transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+			transition:
+				color 0.2s ease,
+				background-color 0.2s ease,
+				border-color 0.2s ease;
 			white-space: nowrap;
 		}
 
@@ -257,8 +261,7 @@ const cameras = [
 			background-color: var(--bg-surface);
 			color: var(--accent);
 			border-color: var(--border);
-			box-shadow: var(--card-shadow);
-			font-weight: 600;
+			font-weight: 700;
 		}
 
 		.tab-panel {
@@ -317,7 +320,9 @@ const cameras = [
 				font-size: 0.85rem;
 				color: var(--muted);
 				text-decoration: none;
-				transition: all 0.2s;
+				transition:
+					color 0.2s ease,
+					border-color 0.2s ease;
 				border-left: 2px solid transparent;
 				margin-left: -2px;
 			}
@@ -385,12 +390,11 @@ const cameras = [
 			padding: 1.5rem;
 			display: flex;
 			flex-direction: column;
-			transition: transform 0.2s, border-color 0.2s;
+			transition: border-color 0.2s ease;
 		}
 
 		.computer-card:hover {
-			transform: translateY(-3px);
-			border-color: var(--accent);
+			border-color: var(--border-hover);
 		}
 
 		.computer-name {
@@ -438,6 +442,7 @@ const cameras = [
 				const isTarget = btn.getAttribute("data-tab") === tabId;
 				btn.classList.toggle("active", isTarget);
 				btn.setAttribute("aria-selected", isTarget ? "true" : "false");
+				btn.setAttribute("tabindex", isTarget ? "0" : "-1");
 				if (isTarget) found = true;
 			});
 
@@ -452,11 +457,34 @@ const cameras = [
 			}
 		};
 
-		tabButtons.forEach((btn) => {
+		const tabButtonList = Array.from(tabButtons);
+		tabButtonList.forEach((btn, index) => {
 			btn.addEventListener("click", () => {
 				const tabId = btn.getAttribute("data-tab");
 				if (tabId) {
 					switchTab(tabId);
+				}
+			});
+
+			btn.addEventListener("keydown", (event) => {
+				let nextIndex = -1;
+				if (event.key === "ArrowRight") {
+					nextIndex = (index + 1) % tabButtonList.length;
+				} else if (event.key === "ArrowLeft") {
+					nextIndex = (index - 1 + tabButtonList.length) % tabButtonList.length;
+				} else if (event.key === "Home") {
+					nextIndex = 0;
+				} else if (event.key === "End") {
+					nextIndex = tabButtonList.length - 1;
+				}
+				if (nextIndex >= 0) {
+					event.preventDefault();
+					const nextBtn = tabButtonList[nextIndex];
+					const nextTabId = nextBtn.getAttribute("data-tab");
+					if (nextTabId) {
+						switchTab(nextTabId);
+						nextBtn.focus();
+					}
 				}
 			});
 		});

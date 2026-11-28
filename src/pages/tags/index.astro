@@ -52,12 +52,14 @@ const uniqueTags = Object.keys(tagCounts).sort((a, b) => {
       gap: 0.5rem;
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
-      box-shadow: var(--card-shadow);
       padding: 0.75rem 1.25rem;
       border-radius: 999px;
       color: var(--fg);
-      font-size: 1.1rem;
-      transition: all 0.2s;
+      font-size: 1.05rem;
+      transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
       text-decoration: none;
     }
 
@@ -65,7 +67,6 @@ const uniqueTags = Object.keys(tagCounts).sort((a, b) => {
       background-color: var(--bg-surface-hover);
       border-color: var(--accent);
       color: var(--accent);
-      transform: translateY(-3px);
     }
 
     .tag-count {

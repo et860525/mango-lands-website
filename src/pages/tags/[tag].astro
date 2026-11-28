@@ -31,15 +31,16 @@ posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
   <p class="muted">包含此標籤的文章：</p>
 
   <ul class="post-list">
-    {posts.map((post) => (
-      <li>
-        <a href={`/posts/${post.slug}`}>
-          <span class="title">{post.data.title}</span>
-          <span class="meta">
-            {post.data.date.toISOString().slice(0, 10)}
-          </span>
-        </a>
-      </li>
-    ))}
+    {posts.map((post) => {
+      const dateStr = post.data.date.toISOString().slice(0, 10);
+      return (
+        <li>
+          <a href={`/posts/${post.slug}`}>
+            <h2 class="title">{post.data.title}</h2>
+            <time datetime={dateStr} class="meta">{dateStr}</time>
+          </a>
+        </li>
+      );
+    })}
   </ul>
 </BaseLayout>
