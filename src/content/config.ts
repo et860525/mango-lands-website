@@ -7,7 +7,7 @@ export const collections = {
       description: z.string(),
       date: z.date(),
       category: z
-        .enum(["programming", "photography", "essays"])
+        .enum(["programming", "photography"])
         .optional()
         .default("programming"),
       tags: z.array(z.string()).optional(),

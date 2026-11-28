@@ -17,10 +17,6 @@ const programmingPosts = sortedPosts
 const photoPosts = sortedPosts
   .filter((post) => post.data.category === "photography")
   .slice(0, 3);
-
-const essayPosts = sortedPosts
-  .filter((post) => post.data.category === "essays")
-  .slice(0, 3);
 ---
 
 <BaseLayout title="芒果大天地 | Mango Lands">
@@ -102,49 +98,6 @@ const essayPosts = sortedPosts
 			) : (
 				<div class="photo-placeholder-mini">
 					<p>📷 攝影專區籌備中，歡迎前往專區查看即將推出的相片主題！</p>
-				</div>
-			)}
-		</section>
-
-		<!-- 3. 隨筆 (Essays) -->
-		<section class="topic-section">
-			<div class="section-header">
-				<div class="section-title-group">
-					<span class="section-icon">✍️</span>
-					<h2>隨筆札記</h2>
-				</div>
-				<a href="/essays" class="view-all-link">
-					<span>查看全部</span>
-					<span>&rarr;</span>
-				</a>
-			</div>
-
-			{essayPosts.length > 0 ? (
-				<ul class="post-list">
-					{essayPosts.map((post) => (
-						<li>
-							<a href={`/posts/${post.slug}`}>
-								<span class="title">{post.data.title}</span>
-								{post.data.description && (
-									<span class="description">{post.data.description}</span>
-								)}
-								<div class="post-footer-meta">
-									<span class="meta">{post.data.date.toISOString().slice(0, 10)}</span>
-									{post.data.tags && post.data.tags.length > 0 && (
-										<div class="post-tags">
-											{post.data.tags.map((tag) => (
-												<span class="tag-badge">#{tag}</span>
-											))}
-										</div>
-									)}
-								</div>
-							</a>
-						</li>
-					))}
-				</ul>
-			) : (
-				<div class="empty-state-mini">
-					<p>📝 隨筆文章整理中，即將分享更多生活想法與觀察！</p>
 				</div>
 			)}
 		</section>
