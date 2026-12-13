@@ -46,7 +46,7 @@ mango-lands-blog/
 │   │   └── BaseLayout.astro # 全站基礎 Layout (包含 SEO, Anti-FOUC 腳本, Nav, Footer)
 │   ├── pages/               # 頁面與路由
 │   │   ├── index.astro      # 首頁（展示兩大核心主題最新 3 篇文章）(/)
-│   │   ├── programming.astro# 程式設計專題頁 (/programming)
+│   │   ├── posts/index.astro# 札記列表頁 (/posts，舊網址 /programming 轉址至此)
 │   │   ├── photography.astro# 攝影專題頁 (/photography)
 │   │   ├── archives.astro   # 時間軸文章歸檔頁 (/archives)
 │   │   ├── about.astro      # 關於我頁面 (/about)
@@ -78,7 +78,7 @@ tags: [astro, web, css] # 標籤陣列（可選）
 
 頂部 Nav 採「三段式架構」：
 1. **左側 (Brand)**：芒果頭像 + `Mango Lands`（回首頁）
-2. **中間 (Topics)**：兩大核心主題膠囊群（`程式設計`、`攝影`），具備路徑匹配高亮（Active State）
+2. **中間 (Topics)**：兩大核心主題膠囊群（`札記`、`攝影`），具備路徑匹配高亮（Active State）
 3. **右側 (Meta & Actions)**：站點輔助連結（`所有文章`、`標籤`、`關於我`）+ **深淺色主題切換按鈕 ☀️/🌙** + 行動端漢堡選單
 
 ---

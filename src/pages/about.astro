@@ -79,7 +79,7 @@ const cameras = [
 <BaseLayout title="關於我 | Mango Lands">
 	<div class="about-card">
 		<div class="about-profile">
-			<Image src={avatar} alt="Mango Profile" width={300} height={300} class="avatar" />
+			<Image src={avatar} alt="宇釩的頭像" width={300} height={300} class="avatar" />
 			<h1>宇釩 / Mango🥭</h1>
 			<div class="social-links">
 				<!-- GitHub Icon -->
@@ -182,7 +182,7 @@ const cameras = [
 
 	{headings.length > 0 && (
 		<aside class="toc-sidebar">
-			<h3>目錄</h3>
+			<h2 class="toc-title">目錄</h2>
 			<ul>
 				{headings.map((heading) => (
 					<li class={`toc-level-${heading.depth}`}>
@@ -297,7 +297,7 @@ const cameras = [
 				overflow-y: auto;
 			}
 
-			.toc-sidebar h3 {
+			.toc-sidebar .toc-title {
 				font-size: 1rem;
 				margin-top: 0;
 				margin-bottom: 1rem;
@@ -432,6 +432,8 @@ const cameras = [
 	</style>
 
 	<script>
+		import { watchActiveHeading } from "../utils/activeHeading";
+
 		// Tab 切換邏輯
 		const tabButtons = document.querySelectorAll<HTMLButtonElement>(".tab-btn");
 		const tabPanels = document.querySelectorAll<HTMLElement>(".tab-panel");
@@ -491,7 +493,16 @@ const cameras = [
 
 		// 目錄高亮與點擊邏輯 (TOC Highlight)
 		const tocLinks = document.querySelectorAll<HTMLAnchorElement>(".toc-sidebar a");
-		const headings = document.querySelectorAll<HTMLElement>(".content h1, .content h2, .content h3, .content h4, .tabs-container");
+		// 分頁區塊太高無法完整進入觀察範圍，改以較矮的分頁按鈕列代表它
+		const tabsNav = document.querySelector<HTMLElement>(".tabs-nav");
+		const headings = [
+			...document.querySelectorAll<HTMLElement>(
+				".content :is(h1, h2, h3, h4)[id]",
+			),
+			...(tabsNav ? [tabsNav] : []),
+		].sort((a, b) =>
+			a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1,
+		);
 		let isClicking = false;
 
 		// 1. 根據網址 Hash 更新目錄高亮與 Tab 狀態
@@ -531,48 +542,16 @@ const cameras = [
 		// 3. 監聽 Hash 變更
 		window.addEventListener("hashchange", () => updateTocHighlight());
 
-		// 4. 捲動時計算目前章節並更新網址 Hash
-		const onScroll = () => {
-			if (isClicking) return;
-
-			let currentId = "";
-
-			headings.forEach((h) => {
-				const top = h.getBoundingClientRect().top;
-				if (top < 120) {
-					if (h.classList.contains("tabs-container")) {
-						const activePanel = document.querySelector<HTMLElement>(".tab-panel.active");
-						if (activePanel) {
-							currentId = activePanel.id;
-						}
-					} else {
-						currentId = h.id;
-					}
-				}
-			});
-
-			if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 50) {
-				const activePanel = document.querySelector<HTMLElement>(".tab-panel.active");
-				if (activePanel) {
-					currentId = activePanel.id;
-				}
-			}
-
-			if (currentId) {
-				updateTocHighlight(`#${currentId}`);
-			}
-		};
-
-		let ticking = false;
-		window.addEventListener("scroll", () => {
-			if (!ticking) {
-				window.requestAnimationFrame(() => {
-					onScroll();
-					ticking = false;
-				});
-				ticking = true;
-			}
-		}, { passive: true });
+		// 4. 捲動時由 IntersectionObserver 回報目前章節
+		watchActiveHeading(headings, (active) => {
+			if (isClicking || !active) return;
+			// 讀到分頁區塊時，高亮目前開啟的分頁
+			const id =
+				active === tabsNav
+					? document.querySelector<HTMLElement>(".tab-panel.active")?.id
+					: active.id;
+			if (id) updateTocHighlight(`#${id}`);
+		});
 
 		// 初始化 Tab 與目錄狀態
 		if (window.location.hash) {

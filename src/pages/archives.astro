@@ -1,4 +1,5 @@
 ---
+import { formatMonthDay, toDatetimeAttr } from "../utils/date";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 
@@ -8,7 +9,7 @@ const sortedPosts = posts.sort(
 );
 
 const categoryMap: Record<string, string> = {
-  programming: "程式設計",
+  programming: "札記",
   photography: "攝影",
 };
 ---
@@ -17,19 +18,23 @@ const categoryMap: Record<string, string> = {
     <div class="archives-container">
         <h1>所有文章</h1>
 
-        <div class="timeline">
+        {sortedPosts.length === 0 && (
+            <p class="archives-empty">目前還沒有任何文章。</p>
+        )}
+
+        <div class="timeline" hidden={sortedPosts.length === 0}>
             {sortedPosts.map((post, index) => {
                 const currentYear = post.data.date.getFullYear();
                 const prevYear = sortedPosts[index - 1]?.data.date.getFullYear();
                 // 如果是第一篇文章，或是年份與上一篇不同，就顯示年份標題
                 const showYear = currentYear !== prevYear;
-                const dateStr = post.data.date.toISOString().slice(0, 10);
+                const dateStr = toDatetimeAttr(post.data.date);
 
                 return (
                     <>
                         {showYear && <h2 class="timeline-year">{currentYear}</h2>}
                         <a href={`/posts/${post.slug}`} class="timeline-item">
-                            <time datetime={dateStr} class="date">{dateStr.slice(5, 10)}</time>
+                            <time datetime={dateStr} class="date">{formatMonthDay(post.data.date)}</time>
                             <span class="title">{post.data.title}</span>
                             <span class="category-badge">
                                 {categoryMap[post.data.category] || post.data.category}
@@ -51,6 +56,15 @@ const categoryMap: Record<string, string> = {
         h1 {
             text-align: center;
             margin-bottom: 3rem;
+        }
+
+        .archives-empty {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--muted);
+            background: var(--bg-surface);
+            border: 1px dashed var(--border);
+            border-radius: 12px;
         }
 
         .timeline {
@@ -131,6 +145,8 @@ const categoryMap: Record<string, string> = {
         }
 
         .title {
+            min-width: 0;
+            overflow-wrap: anywhere;
             font-size: 1.05rem;
             margin-right: 0.6rem;
         }
@@ -142,7 +158,7 @@ const categoryMap: Record<string, string> = {
             background: var(--bg-subtle);
             border: 1px solid var(--border);
             padding: 0.15rem 0.55rem;
-            border-radius: 6px;
+            border-radius: 4px;
             transition:
                 color 0.2s ease,
                 border-color 0.2s ease;

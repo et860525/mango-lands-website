@@ -9,13 +9,14 @@ import "@fontsource/noto-sans-tc/700.css";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
 
-const { title, description = "記錄程式設計筆記與日常。" } = Astro.props;
+const { title, description = "記錄筆記、想法與日常。" } = Astro.props;
 
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 
+// articlePrefix：該主題文章頁的路徑，閱讀文章時對應的主題膠囊也會高亮
 const topicLinks = [
-  { href: "/programming", label: "程式設計" },
-  { href: "/photography", label: "攝影" },
+  { href: "/posts", label: "札記", articlePrefix: "/posts/programming" },
+  { href: "/photography", label: "攝影", articlePrefix: "/posts/photography" },
 ];
 
 const metaLinks = [
@@ -24,8 +25,14 @@ const metaLinks = [
   { href: "/about", label: "關於我" },
 ];
 
-const isTopicActive = (href: string) =>
-  currentPath === href || currentPath.startsWith(`${href}/`);
+// 「/posts」是所有文章頁的共同前綴，不能用前綴比對，否則攝影文章也會亮起札記
+const isTopicActive = (href: string) => {
+  const prefix = topicLinks.find((item) => item.href === href)?.articlePrefix;
+  return (
+    currentPath === href ||
+    (prefix !== undefined && currentPath.startsWith(`${prefix}/`))
+  );
+};
 
 const isMetaActive = (href: string) =>
   currentPath === href || currentPath.startsWith(`${href}/`);
@@ -38,6 +45,9 @@ const isMetaActive = (href: string) =>
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<!-- 與 --bg 對應；實際主題由下方腳本依使用者設定同步 -->
+		<meta name="theme-color" content="#161615" media="(prefers-color-scheme: dark)" />
+		<meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)" />
 		<link rel="icon" type="image/png" href={avatar.src} />
 		<link rel="alternate" type="application/rss+xml" title="Mango Lands RSS" href="/rss.xml" />
 
@@ -48,12 +58,15 @@ const isMetaActive = (href: string) =>
 				try {
 					savedTheme = localStorage.getItem("theme");
 				} catch {}
-				if (savedTheme) {
-					document.documentElement.setAttribute("data-theme", savedTheme);
-				} else {
-					const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-					document.documentElement.setAttribute("data-theme", prefersDark ? "dark" : "light");
-				}
+				const theme =
+					savedTheme ||
+					(window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+				document.documentElement.setAttribute("data-theme", theme);
+				// 手動選擇的主題可能與系統不同，theme-color 需跟著實際主題
+				const themeColor = theme === "dark" ? "#161615" : "#faf9f6";
+				document
+					.querySelectorAll('meta[name="theme-color"]')
+					.forEach((meta) => meta.setAttribute("content", themeColor));
 			})();
 		</script>
 	</head>
@@ -64,7 +77,7 @@ const isMetaActive = (href: string) =>
 				<div class="nav-left">
 					<a href="/" class="brand-link" aria-label="Mango Lands 首頁" aria-current={currentPath === "/" ? "page" : undefined}>
 						<img src={avatar.src} alt="" width="32" height="32" decoding="async" class="brand-avatar" />
-						<span class="brand-name">Mango Lands</span>
+						<span class="brand-name" translate="no">Mango Lands</span>
 					</a>
 				</div>
 
@@ -189,7 +202,7 @@ const isMetaActive = (href: string) =>
 		<footer class="page-footer">
 			<p>
 				&copy; {new Date().getFullYear()} Mango Lands · 
-				<a href="/rss.xml" class="footer-rss-link">RSS 訂閱 (XML)</a>
+				<a href="/rss.xml" class="footer-rss-link">RSS</a>
 			</p>
 		</footer>
 
@@ -207,7 +220,9 @@ const isMetaActive = (href: string) =>
 				text-decoration: underline;
 				text-underline-offset: 3px;
 				text-decoration-color: var(--border-hover);
-				padding: 0.35rem 0;
+				display: inline-flex;
+				align-items: center;
+				min-height: 44px;
 			}
 
 			.footer-rss-link:hover {
@@ -277,6 +292,10 @@ const isMetaActive = (href: string) =>
 			const syncThemeButtons = (theme: string) => {
 				const isDark = theme === "dark";
 				const label = isDark ? "切換為淺色主題" : "切換為深色主題";
+				const themeColor = isDark ? "#161615" : "#faf9f6";
+				document
+					.querySelectorAll('meta[name="theme-color"]')
+					.forEach((meta) => meta.setAttribute("content", themeColor));
 				themeButtons.forEach((btn) => {
 					btn.setAttribute("aria-label", label);
 					btn.setAttribute("title", label);

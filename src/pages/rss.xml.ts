@@ -46,7 +46,7 @@ export const GET: APIRoute = async (context) => {
   <channel>
     <title>Mango Lands</title>
     <link>${site.href}</link>
-    <description>芒果大天地 — 程式設計與攝影紀錄</description>
+    <description>芒果大天地 — 札記與攝影紀錄</description>
     <language>zh-Hant</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <atom:link href="${feedUrl}" rel="self" type="application/rss+xml" />

@@ -25,7 +25,7 @@ Mango Lands（芒果大天地）是一個獨立自主的個人部落格與攝影
 
 - **寫作與發布流程**：在本地以 Markdown（Astro Content Collections）撰寫文章與管理原圖，透過 `bun run build` 產生靜態檔案，再以 `rsync` 部署至自架 Nginx 伺服器。
 - **閱讀與訂閱情境**：桌面與行動端瀏覽器直接閱讀（支援深淺色切換、文章目錄與程式碼複製），或透過 `/rss.xml` 在 RSS 閱讀器接收更新。
-- **主要內容分類**：程式設計（`/programming`）與攝影紀錄（`/photography`），搭配時間軸歸檔（`/archives`）、標籤（`/tags`）與關於頁（`/about`）。
+- **主要內容分類**：札記（`/posts`）與攝影紀錄（`/photography`），搭配時間軸歸檔（`/archives`）、標籤（`/tags`）與關於頁（`/about`）。
 
 ## Capabilities and Constraints
 

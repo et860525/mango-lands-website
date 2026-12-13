@@ -1,5 +1,6 @@
 :root {
   /* Default Theme (Dark — Warm Editorial Charcoal) */
+  color-scheme: dark;
   --bg: #161615;
   --bg-subtle: #1e1e1c;
   --bg-surface: #232220;
@@ -22,12 +23,15 @@
 
   /* Code Colors */
   --code-bg: #111110;
+  --code-fg: #e7e5e0;
+  --code-muted: #a3a098;
   --code-inline-bg: #2c2b28;
   --code-inline-fg: #fde68a;
 }
 
 html[data-theme="light"] {
   /* Light Theme — Warm Paper */
+  color-scheme: light;
   --bg: #faf9f6;
   --bg-subtle: #f2f0eb;
   --bg-surface: #ffffff;
@@ -50,6 +54,8 @@ html[data-theme="light"] {
 
   /* Code Colors */
   --code-bg: #1c1b19;
+  --code-fg: #e7e5e0;
+  --code-muted: #a3a098;
   --code-inline-bg: #ebe7df;
   --code-inline-fg: #92400e;
 }
@@ -78,10 +84,10 @@ html[data-theme="light"] {
   background: var(--accent);
   color: var(--accent-fg);
   font-weight: 700;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 
-.skip-link:focus {
+.skip-link:focus-visible {
   top: 0.75rem;
 }
 
@@ -99,6 +105,8 @@ body {
     sans-serif;
   line-height: 1.9;
   letter-spacing: 0.025em;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition:
     background-color 0.3s ease,
     color 0.3s ease;
@@ -124,6 +132,7 @@ h4 {
   font-weight: 700;
   letter-spacing: 0.01em;
   color: var(--fg-strong);
+  text-wrap: balance;
 }
 
 hr {
@@ -294,7 +303,7 @@ html[data-theme="light"] .nav-topic-link:hover:not(.active) {
   right: 0;
   height: 2px;
   background: var(--accent);
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 /* Theme Toggle Button */
@@ -376,6 +385,7 @@ html[data-theme="light"] .theme-toggle-btn .moon-icon {
   padding: 1rem 1.5rem 1.5rem;
   max-height: calc(100dvh - 64px);
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--bg-subtle);
   border-top: 1px solid var(--border);
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
@@ -490,12 +500,6 @@ html[data-theme="light"] .theme-toggle-btn .moon-icon {
   margin-right: 0.5rem;
 }
 
-.path {
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.85rem;
-  color: var(--accent);
-}
-
 /* ==========================================================================
    Post List & Timeline
    ========================================================================== */
@@ -541,6 +545,7 @@ html[data-theme="light"] .theme-toggle-btn .moon-icon {
   font-weight: 700;
   color: var(--fg-strong);
   line-height: 1.4;
+  overflow-wrap: anywhere;
   transition: color 0.2s ease;
 }
 
@@ -623,7 +628,7 @@ article {
 
 .content pre {
   background: var(--code-bg);
-  color: #e5e7eb;
+  color: var(--code-fg);
   padding: 2.5rem 1rem 1rem;
   overflow-x: auto;
   border-radius: 8px;
@@ -637,7 +642,7 @@ article {
   top: 0.5rem;
   left: 1rem;
   font-size: 0.75rem;
-  color: #9ca3af;
+  color: var(--code-muted);
   text-transform: uppercase;
   font-weight: 700;
 }
@@ -690,10 +695,10 @@ article {
   right: 0.5rem;
   font-size: 0.75rem;
   padding: 0.25rem 0.5rem;
-  background-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 0.25rem;
-  color: #e5e7eb;
+  background-color: color-mix(in srgb, var(--code-fg) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--code-fg) 20%, transparent);
+  border-radius: 4px;
+  color: var(--code-fg);
   cursor: pointer;
   opacity: 0;
   transition:
@@ -702,7 +707,7 @@ article {
 }
 
 .copy-btn:hover {
-  background-color: rgba(255, 255, 255, 0.25);
+  background-color: color-mix(in srgb, var(--code-fg) 22%, transparent);
 }
 
 .content pre:hover .copy-btn,
@@ -710,95 +715,93 @@ article {
   opacity: 1;
 }
 
+/* 觸控裝置沒有 hover，複製按鈕需常駐顯示 */
+@media (hover: none) {
+  .copy-btn {
+    opacity: 1;
+  }
+}
+
 /* ==========================================================================
-   Pagination Styles
+   Photo Card (首頁攝影區塊與 /photography 共用)
    ========================================================================== */
 
-.pagination {
+.photo-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 3.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--border);
-  font-size: 0.95rem;
+  flex-direction: column;
 }
 
-.nav-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  background-color: var(--bg-surface);
-  border: 1.5px solid var(--border);
+.photo-card:hover,
+.photo-card:focus-visible {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--border-hover);
+}
+
+.photo-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-subtle);
+}
+
+.photo-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.photo-card:hover .photo-thumb img {
+  transform: scale(1.02);
+}
+
+/* 文章沒有可用縮圖時，以相機圖示填滿畫框，避免出現空白灰塊 */
+.photo-thumb-empty {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  background:
+    radial-gradient(circle at center, var(--accent-glow), transparent 70%),
+    var(--bg-subtle);
+  transition: color 0.2s ease;
+}
+
+.photo-card:hover .photo-thumb-empty {
+  color: var(--accent);
+}
+
+.photo-info {
+  padding: 1.15rem 1.25rem;
+}
+
+.photo-title {
+  display: block;
+  margin: 0 0 0.4rem 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.4;
   color: var(--fg-strong);
-  padding: 0.55rem 1.1rem;
-  border-radius: 8px;
-  font-weight: 700;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
-  cursor: pointer;
+  transition: color 0.2s ease;
 }
 
-.nav-btn:hover:not(.disabled) {
-  background-color: var(--bg-subtle);
+.photo-card:hover .photo-title,
+.photo-card:focus-visible .photo-title {
   color: var(--accent);
-  border-color: var(--accent);
 }
 
-.nav-btn.disabled {
-  opacity: 0.35;
-  background-color: transparent;
-  border-color: var(--border);
+.photo-date {
+  display: block;
+  font-size: 0.85rem;
   color: var(--muted);
-  box-shadow: none;
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
-.page-numbers {
-  display: flex;
-  gap: 0.4rem;
-  align-items: center;
-}
-
-.page-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 38px;
-  height: 38px;
-  padding: 0 0.5rem;
-  border-radius: 8px;
-  font-weight: 500;
-  color: var(--fg);
-  background-color: var(--bg-surface);
-  border: 1.5px solid var(--border);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.page-num:hover {
-  background-color: var(--bg-subtle);
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
-.page-num.active {
-  background-color: var(--accent);
-  color: var(--accent-fg);
-  border-color: var(--accent);
-  font-weight: 700;
-}
-
-.dots {
-  color: var(--muted);
-  font-weight: 700;
-  padding: 0 0.25rem;
+  font-family: "JetBrains Mono", monospace;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -806,10 +809,18 @@ article {
     scroll-behavior: auto;
   }
 
+  /* 只停掉動畫與過場；不可全域清除 transform，
+     否則會破壞用 translate 定位的元素（如歸檔頁時間軸圓點、目錄箭頭狀態） */
   *,
   *::before,
   *::after {
     animation: none !important;
+    transition-duration: 0s !important;
+  }
+
+  /* 純裝飾性的 hover 位移／縮放，在減少動態效果時取消 */
+  .photo-card:hover .photo-thumb img,
+  .view-all-link:hover {
     transform: none !important;
   }
 }

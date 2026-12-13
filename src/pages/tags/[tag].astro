@@ -1,4 +1,5 @@
 ---
+import { formatDate, toDatetimeAttr } from "../../utils/date";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 
@@ -32,12 +33,12 @@ posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
   <ul class="post-list">
     {posts.map((post) => {
-      const dateStr = post.data.date.toISOString().slice(0, 10);
+      const dateStr = toDatetimeAttr(post.data.date);
       return (
         <li>
           <a href={`/posts/${post.slug}`}>
             <h2 class="title">{post.data.title}</h2>
-            <time datetime={dateStr} class="meta">{dateStr}</time>
+            <time datetime={dateStr} class="meta">{formatDate(post.data.date)}</time>
           </a>
         </li>
       );
