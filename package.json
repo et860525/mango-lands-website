@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "bun run --bun astro dev",
     "build": "bun run --bun astro build",
-    "deploy": "bun run build && rsync -av --delete ./dist/ ../nginx/website/",
+    "deploy": "bun run build && rsync -av --delete ./dist/ ../nginx/website/ && bun run purge",
+    "purge": "bash scripts/purge-cloudflare.sh",
     "preview": "astro preview",
     "astro": "astro",
     "check": "biome check --write .",
